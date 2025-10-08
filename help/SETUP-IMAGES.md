@@ -21,7 +21,7 @@ npm install @sanity/client
 ### 1. Create Sanity API Token
 
 1. Go to [sanity.io/manage](https://sanity.io/manage)
-2. Select your project (`ybgfg3ak`)
+2. Select your project (`sanity_project_id_goes_here`)
 3. Go to **API** → **Tokens**
 4. Click **Add API Token**
 5. Name it "Expo App"
