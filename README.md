@@ -10,7 +10,7 @@ A beautiful, intelligent journaling app for iOS and Android. Features AI-powered
 
 ### 1) Set up Clerk using our link! (It supports us in doing this for FREE!)
 
-Create a Clerk account at [Clerk](https://go.clerk.com/PcP73s8) for authentication and billing
+Create a Clerk account at [Clerk](https://go.clerk.com/oVvoZlJ) for authentication and billing
 
 ### 2) Set up Sanity
 
@@ -127,7 +127,7 @@ SANITY_STUDIO_SANITY_TOKEN=replace_with_your_values
 
 ### 3) Configure Clerk
 
-1. Create a new application at [Clerk](https://go.clerk.com/PcP73s8)
+1. Create a new application at [Clerk](https://go.clerk.com/oVvoZlJ)
 2. Enable **Email** and **Google** as authentication providers
 3. Copy the **Publishable Key** and **Secret Key** into `.env`
 4. Set up **Clerk Billing** with Stripe integration:
