@@ -81,7 +81,11 @@ cd ..
 
 ### 2) Environment Variables
 
-Create a `.env` file in the **project root** (for Expo app):
+This project requires **two separate environment files**:
+
+#### A) Expo App Environment (`.env` in project root)
+
+Create a `.env` file in the **project root** for the Expo app:
 
 ```env
 # Clerk Authentication & Billing
@@ -97,16 +101,29 @@ EXPO_PUBLIC_SANITY_TOKEN=skABcDeFgHiJkLmNoPqRsTuVwXyZ1234567890abcdefghijklmnopq
 OPENAI_API_KEY=sk-proj-AbCdEfGhIjKlMnOpQrStUvWxYz1234567890AbCdEfGhIjKlMnOpQrStUvWxYz
 ```
 
+#### B) Sanity Studio Environment (`.env.local` in `sanity/` directory)
+
+Create a `.env.local` file in the **sanity/** directory for Sanity Studio:
+
+```env
+# Sanity Project Configuration
+SANITY_STUDIO_SANITY_PROJECT_ID=abc123de
+SANITY_STUDIO_SANITY_DATASET=production
+SANITY_STUDIO_SANITY_TOKEN=replace_with_your_values
+```
+
 **Important Notes:**
 
 - **EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY**: Found in Clerk Dashboard → API Keys (starts with `pk_test_` for test mode or `pk_live_` for production)
 - **CLERK_SECRET_KEY**: Found in Clerk Dashboard → API Keys (starts with `sk_test_` or `sk_live_`) - **Never expose this publicly!**
-- **EXPO_PUBLIC_SANITY_PROJECT_ID**: Found in Sanity project settings (8-character alphanumeric ID)
-- **EXPO_PUBLIC_SANITY_DATASET**: Usually `production` or `development` - matches your Sanity dataset name
-- **EXPO_PUBLIC_SANITY_TOKEN**: Create in Sanity → API → Tokens with **Editor** permissions (required for write operations)
-- **OPENAI_API_KEY**: Found in OpenAI Dashboard → API Keys (starts with `sk-proj-` or `sk-`)
+- **EXPO_PUBLIC_SANITY_PROJECT_ID** / **SANITY_STUDIO_SANITY_PROJECT_ID**: Found in Sanity project settings (8-character alphanumeric ID) - **use the same value in both files**
+- **EXPO_PUBLIC_SANITY_DATASET** / **SANITY_STUDIO_SANITY_DATASET**: Usually `production` or `development` - matches your Sanity dataset name - **use the same value in both files**
+- **EXPO_PUBLIC_SANITY_TOKEN**: Create in Sanity → API → Tokens with **Editor** permissions (required for write operations) - **only needed in Expo app**
+- **OPENAI_API_KEY**: Found in OpenAI Dashboard → API Keys (starts with `sk-proj-` or `sk-`) - **only needed in Expo app**
 
 > **Security:** The `EXPO_PUBLIC_` prefix makes these variables available in client-side code. Only use this prefix for non-sensitive data like project IDs and publishable keys. Never prefix secret keys with `EXPO_PUBLIC_`!
+
+> **Note:** The Sanity Studio uses the `SANITY_STUDIO_` prefix convention. Make sure your Project ID and Dataset values match between both `.env` files!
 
 ### 3) Configure Clerk
 
@@ -118,7 +135,7 @@ OPENAI_API_KEY=sk-proj-AbCdEfGhIjKlMnOpQrStUvWxYz1234567890AbCdEfGhIjKlMnOpQrStU
    - Configure **Starter** (Free) and **Pro** ($9.99/month) plans
    - Set feature gates for AI chat (Pro only)
 5. Configure **OAuth redirect URLs** for Expo:
-   - Add custom scheme: `sanityclerkbillingjournalappexpo://` (for mobile)
+   - Add custom scheme: `sanityclerkbillingjournalappexpo://` (for mobile deep linking)
    - Add web URL: `http://localhost:8081` (for pricing/billing pages only)
    - In production, add your deployed web URL for pricing pages
 6. Set up **webhooks** for billing events (point to your deployed API routes)
@@ -149,9 +166,7 @@ npm run deploy-graphql
 6. Import sample data:
 
 ```bash
-# Import daily prompts
-npm run import-prompts
-# or manually:
+# Import Sample daily prompts
 npx sanity dataset import ../sample_data/sample-daily-prompts.ndjson production
 
 # Import categories
