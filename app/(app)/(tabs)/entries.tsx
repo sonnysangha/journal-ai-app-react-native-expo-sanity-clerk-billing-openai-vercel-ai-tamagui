@@ -114,10 +114,16 @@ export default function EntriesScreen() {
         style={styles.scrollView}
         contentContainerStyle={[
           styles.contentContainer,
-          { paddingTop: insets.top + 20 },
+          { paddingTop: insets.top / 2 },
         ]}
+        contentInsetAdjustmentBehavior="automatic"
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            progressBackgroundColor="#ffffff"
+            progressViewOffset={0}
+          />
         }
       >
         <Text style={styles.title}>Your Journal</Text>

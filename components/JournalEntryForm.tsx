@@ -3,7 +3,7 @@ import { useUser } from "@clerk/clerk-expo";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import {
   Alert,
   Platform,
@@ -14,6 +14,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { Spinner } from "tamagui";
 
 interface JournalImage {
   uri: string;
@@ -36,7 +37,7 @@ interface JournalEntryFormProps {
     images: JournalImage[];
     mood: string;
     userId: string;
-  }) => void;
+  }) => Promise<void>;
   onCancel: () => void;
 }
 
@@ -50,7 +51,7 @@ export default function JournalEntryForm({
   const [title, setTitle] = useState(initialData?.title || "");
   const [content, setContent] = useState(initialData?.content || "");
   const [mood, setMood] = useState(initialData?.mood || "");
-  const [isLoading, startTransition] = useTransition();
+  const [isSaving, setIsSaving] = useState(false);
   const [images, setImages] = useState<JournalImage[]>(
     initialData?.images || []
   );
@@ -125,51 +126,50 @@ export default function JournalEntryForm({
   };
 
   const removeImage = (index: number) => {
-    startTransition(() => {
-      const newImages = images.filter((_, i) => i !== index);
-      setImages(newImages);
-    });
+    const newImages = images.filter((_, i) => i !== index);
+    setImages(newImages);
   };
 
   const updateImageCaption = (index: number, caption: string) => {
-    startTransition(() => {
-      const newImages = [...images];
-      newImages[index].caption = caption;
-      setImages(newImages);
-    });
+    const newImages = [...images];
+    newImages[index].caption = caption;
+    setImages(newImages);
   };
 
-  const handleSave = () => {
-    startTransition(() => {
-      if (!content.trim()) {
-        Alert.alert(
-          "Missing content",
-          "Please write something in your journal entry."
-        );
-        return;
-      }
+  const handleSave = async () => {
+    if (!content.trim()) {
+      Alert.alert(
+        "Missing content",
+        "Please write something in your journal entry."
+      );
+      return;
+    }
 
-      if (!mood) {
-        Alert.alert("Missing mood", "Please select how you're feeling.");
-        return;
-      }
+    if (!mood) {
+      Alert.alert("Missing mood", "Please select how you're feeling.");
+      return;
+    }
 
-      if (!user?.id) {
-        Alert.alert(
-          "Authentication error",
-          "Please sign in to save your journal entry."
-        );
-        return;
-      }
+    if (!user?.id) {
+      Alert.alert(
+        "Authentication error",
+        "Please sign in to save your journal entry."
+      );
+      return;
+    }
 
-      onSave({
+    setIsSaving(true);
+    try {
+      await onSave({
         title: title.trim() || undefined,
         content: content.trim(),
         images,
         mood,
         userId: user.id,
       });
-    });
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const showImageOptions = () => {
@@ -295,7 +295,7 @@ export default function JournalEntryForm({
 
         <View style={styles.toolbarRight}>
           <TouchableOpacity
-            disabled={isLoading}
+            disabled={isSaving}
             style={styles.cancelButton}
             onPress={onCancel}
           >
@@ -303,14 +303,20 @@ export default function JournalEntryForm({
           </TouchableOpacity>
 
           <TouchableOpacity
-            disabled={isLoading}
-            style={styles.saveButton}
+            disabled={isSaving}
+            style={[styles.saveButton, isSaving && styles.saveButtonDisabled]}
             onPress={handleSave}
           >
-            <MaterialIcons size={18} name="check" color="white" />
-            <Text style={styles.saveButtonText}>
-              {isEditing ? "Update" : "Save"}
-            </Text>
+            {isSaving ? (
+              <Spinner size="small" color="white" />
+            ) : (
+              <>
+                <MaterialIcons size={18} name="check" color="white" />
+                <Text style={styles.saveButtonText}>
+                  {isEditing ? "Update" : "Save"}
+                </Text>
+              </>
+            )}
           </TouchableOpacity>
         </View>
       </View>
@@ -460,6 +466,9 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     backgroundColor: "#904BFF",
     borderRadius: 20,
+  },
+  saveButtonDisabled: {
+    opacity: 0.6,
   },
   saveButtonText: {
     fontSize: 15,

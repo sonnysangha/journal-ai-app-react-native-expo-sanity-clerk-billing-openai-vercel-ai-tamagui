@@ -7,6 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function NewEntryScreen() {
   const params = useLocalSearchParams();
+
   const { promptTitle, promptText, suggestedMood } = params;
   const handleSave = async (entry: {
     title?: string;
