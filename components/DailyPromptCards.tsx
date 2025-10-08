@@ -1,9 +1,13 @@
 import { IconSymbol } from "@/components/ui/icon-symbol";
-import { DailyPrompt, getRandomDailyPrompts } from "@/lib/sanity/dailyPrompts";
+import { AppColors } from "@/constants/theme";
+import { getRandomDailyPrompts } from "@/lib/sanity/dailyPrompts";
+import type { ACTIVE_DAILY_PROMPTS_QUERYResult } from "@/sanity/sanity.types";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { Dimensions, Pressable, ScrollView, StyleSheet } from "react-native";
 import { Card, Spinner, Text, View, XStack, YStack } from "tamagui";
+
+type DailyPrompt = ACTIVE_DAILY_PROMPTS_QUERYResult[0];
 
 const { width } = Dimensions.get("window");
 const CARD_WIDTH = width * 0.85;
@@ -72,7 +76,11 @@ export default function DailyPromptCards() {
           Daily Prompts
         </Text>
         <Pressable onPress={loadPrompts}>
-          <IconSymbol size={20} name="arrow.clockwise" color="#6b7280" />
+          <IconSymbol
+            size={20}
+            name="arrow.clockwise"
+            color={AppColors.gray500}
+          />
         </Pressable>
       </XStack>
 
@@ -111,7 +119,7 @@ export default function DailyPromptCards() {
                     <IconSymbol
                       size={32}
                       name="lightbulb.fill"
-                      color="#f59e0b"
+                      color={AppColors.warning}
                     />
                   )}
                   <Text
@@ -171,7 +179,7 @@ export default function DailyPromptCards() {
                     <IconSymbol
                       size={16}
                       name="pencil.circle.fill"
-                      color="#904BFF"
+                      color={AppColors.primary}
                     />
                     <Text fontSize="$2" color="$purple9" fontWeight="600">
                       Start Writing
@@ -224,17 +232,17 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#d1d5db",
-    backgroundColor: "#f3f4f6",
+    borderColor: AppColors.gray300,
+    backgroundColor: AppColors.gray100,
   },
   dot: {
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: "#d1d5db",
+    backgroundColor: AppColors.gray300,
   },
   activeDot: {
-    backgroundColor: "#904BFF",
+    backgroundColor: AppColors.primary,
     width: 20,
   },
 });

@@ -1,5 +1,7 @@
 import JournalEntryDisplay from "@/components/JournalEntryDisplay";
+import { AppColors } from "@/constants/theme";
 import { deleteJournalEntry, getJournalEntryById } from "@/lib/sanity/journal";
+import { formatTime } from "@/lib/utils/date";
 import type { JOURNAL_ENTRY_BY_ID_QUERYResult } from "@/sanity/sanity.types";
 import { useUser } from "@clerk/clerk-expo";
 import { router, useLocalSearchParams } from "expo-router";
@@ -49,7 +51,7 @@ export default function EntryDetailScreen() {
   if (loading) {
     return (
       <View style={styles.centerContainer}>
-        <ActivityIndicator size="large" color="#904BFF" />
+        <ActivityIndicator size="large" color={AppColors.primary} />
       </View>
     );
   }
@@ -166,10 +168,7 @@ export default function EntryDetailScreen() {
         </View>
 
         <Text style={styles.timeText}>
-          {new Date(entry.createdAt ?? new Date()).toLocaleTimeString("en-US", {
-            hour: "2-digit",
-            minute: "2-digit",
-          })}
+          {formatTime(entry.createdAt ?? new Date())}
         </Text>
 
         <JournalEntryDisplay entry={entry} />
@@ -181,7 +180,7 @@ export default function EntryDetailScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#ffffff",
+    backgroundColor: AppColors.white,
   },
   contentContainer: {
     padding: 24,
@@ -190,36 +189,36 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#ffffff",
+    backgroundColor: AppColors.white,
     padding: 24,
   },
   loadingText: {
     marginTop: 16,
     fontSize: 15,
-    color: "#6b7280",
+    color: AppColors.gray500,
   },
   errorTitle: {
     fontSize: 20,
     fontWeight: "600",
-    color: "#1f2937",
+    color: AppColors.gray800,
     textAlign: "center",
     marginBottom: 8,
   },
   errorText: {
     fontSize: 15,
-    color: "#6b7280",
+    color: AppColors.gray500,
     textAlign: "center",
     lineHeight: 24,
     marginBottom: 24,
   },
   backButton: {
-    backgroundColor: "#904BFF",
+    backgroundColor: AppColors.primary,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 12,
   },
   backButtonText: {
-    color: "white",
+    color: AppColors.white,
     fontSize: 15,
     fontWeight: "600",
   },
@@ -233,13 +232,13 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   backButtonTopText: {
-    color: "#6b7280",
+    color: AppColors.gray500,
     fontSize: 14,
     fontWeight: "500",
   },
   timeText: {
     fontSize: 13,
-    color: "#9ca3af",
+    color: AppColors.gray400,
     letterSpacing: 0.5,
     textTransform: "uppercase",
   },

@@ -1,7 +1,10 @@
 import DailyPromptCards from "@/components/DailyPromptCards";
 import Logo from "@/components/Logo";
 import { IconSymbol } from "@/components/ui/icon-symbol";
+import { AppColors } from "@/constants/theme";
 import { useStreaks } from "@/hooks/use-streaks";
+import { formatUppercaseDate, getTimeOfDayGreeting } from "@/lib/utils/date";
+import { getUserFirstName } from "@/lib/utils/user";
 import { useUser } from "@clerk/clerk-expo";
 import { useRouter } from "expo-router";
 import React from "react";
@@ -35,35 +38,11 @@ export default function HomeScreen() {
     isLoading: streaksLoading,
   } = useStreaks();
 
-  // Get current date information using modern functional approach
+  // Format current date and get greeting using utilities
   const now = new Date();
-  const dayOfWeek = now
-    .toLocaleDateString("en-US", { weekday: "long" })
-    .toUpperCase();
-  const date = now.toLocaleDateString("en-US", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-
-  // Get greeting based on time of day - functional approach
-  const getGreeting = (hour: number = now.getHours()): string => {
-    const greetings = {
-      morning: "Good Morning",
-      afternoon: "Good Afternoon",
-      evening: "Good Evening",
-    };
-
-    return hour < 12
-      ? greetings.morning
-      : hour < 17
-      ? greetings.afternoon
-      : greetings.evening;
-  };
-
-  // Get user's name with nullish coalescing
-  const getUserName = (): string =>
-    user?.firstName ?? user?.username ?? "there";
+  const formattedDate = formatUppercaseDate(now);
+  const greeting = getTimeOfDayGreeting();
+  const userName = getUserFirstName(user);
 
   if (!isLoaded) {
     return (
@@ -93,7 +72,7 @@ export default function HomeScreen() {
             textTransform="uppercase"
             fontWeight="500"
           >
-            {dayOfWeek} {date}
+            {formattedDate}
           </Text>
         </YStack>
 
@@ -105,7 +84,7 @@ export default function HomeScreen() {
             style={{ textAlign: "center" }}
             color="$color12"
           >
-            {getGreeting()}, {getUserName()}!
+            {greeting}, {userName}!
           </H1>
         </YStack>
 
@@ -182,7 +161,9 @@ export default function HomeScreen() {
                     <IconSymbol
                       size={32}
                       name={isActive ? "flame.fill" : "zzz"}
-                      color={isActive ? "#f59e0b" : "#9ca3af"}
+                      color={
+                        isActive ? AppColors.flameOrange : AppColors.gray400
+                      }
                     />
                   </View>
                 </YStack>
@@ -211,7 +192,11 @@ export default function HomeScreen() {
                     </Text>
                   </XStack>
                   <View style={{ marginTop: 4 }}>
-                    <IconSymbol size={28} name="trophy.fill" color="#fbbf24" />
+                    <IconSymbol
+                      size={28}
+                      name="trophy.fill"
+                      color={AppColors.trophyGold}
+                    />
                   </View>
                 </YStack>
               </XStack>
@@ -263,7 +248,11 @@ export default function HomeScreen() {
                 gap="$3"
                 style={{ alignItems: "center", justifyContent: "center" }}
               >
-                <IconSymbol size={24} name="plus.circle.fill" color="white" />
+                <IconSymbol
+                  size={24}
+                  name="plus.circle.fill"
+                  color={AppColors.white}
+                />
                 <Text fontSize="$5" fontWeight="600" color="white">
                   Add New Entry
                 </Text>
@@ -288,7 +277,11 @@ export default function HomeScreen() {
                 gap="$3"
                 style={{ alignItems: "center", justifyContent: "center" }}
               >
-                <IconSymbol size={24} name="book.fill" color="#904BFF" />
+                <IconSymbol
+                  size={24}
+                  name="book.fill"
+                  color={AppColors.primary}
+                />
                 <Text fontSize="$5" fontWeight="600" color="$color12">
                   View Entries
                 </Text>
@@ -304,7 +297,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#ffffff",
+    backgroundColor: AppColors.white,
   },
   loadingContainer: {
     flex: 1,
@@ -322,7 +315,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: "#6b7280",
+    backgroundColor: AppColors.gray500,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -331,14 +324,14 @@ const styles = StyleSheet.create({
     height: 40,
     borderRadius: 20,
     backgroundColor: "transparent",
-    borderColor: "#d1d5db",
+    borderColor: AppColors.gray300,
     borderWidth: 1,
     justifyContent: "center",
     alignItems: "center",
   },
   todayCircle: {
-    backgroundColor: "#904BFF",
-    borderColor: "#904BFF",
+    backgroundColor: AppColors.primary,
+    borderColor: AppColors.primary,
   },
   moodIcon: {
     width: 40,

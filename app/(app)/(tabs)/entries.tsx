@@ -1,4 +1,5 @@
 import CreateEntryButton from "@/components/CreateEntryButton";
+import { AppColors } from "@/constants/theme";
 import { getMoodConfig } from "@/lib/constants/moods";
 import { fetchJournalEntries } from "@/lib/sanity/journal";
 import type { USER_JOURNAL_ENTRIES_QUERYResult } from "@/sanity/sanity.types";
@@ -81,7 +82,7 @@ export default function EntriesScreen() {
   if (loading) {
     return (
       <View style={styles.centerContainer}>
-        <ActivityIndicator size="large" color="#904BFF" />
+        <ActivityIndicator size="large" color={AppColors.primary} />
         <Text style={styles.loadingText}>Loading your journal entries...</Text>
       </View>
     );
@@ -121,7 +122,7 @@ export default function EntriesScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            progressBackgroundColor="#ffffff"
+            progressBackgroundColor={AppColors.white}
             progressViewOffset={0}
           />
         }
@@ -224,7 +225,7 @@ export default function EntriesScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#ffffff",
+    backgroundColor: AppColors.white,
   },
   scrollView: {
     flex: 1,
@@ -237,31 +238,31 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#ffffff",
+    backgroundColor: AppColors.white,
     padding: 24,
   },
   title: {
     fontSize: 32,
     fontWeight: "700",
-    color: "#1f2937",
+    color: AppColors.gray800,
     marginBottom: 24,
     letterSpacing: -0.5,
   },
   loadingText: {
     marginTop: 16,
     fontSize: 15,
-    color: "#6b7280",
+    color: AppColors.gray500,
   },
   emptyTitle: {
     fontSize: 24,
     fontWeight: "600",
-    color: "#1f2937",
+    color: AppColors.gray800,
     textAlign: "center",
     marginBottom: 8,
   },
   emptySubtitle: {
     fontSize: 15,
-    color: "#6b7280",
+    color: AppColors.gray500,
     textAlign: "center",
     lineHeight: 24,
   },
@@ -271,11 +272,11 @@ const styles = StyleSheet.create({
   dateHeader: {
     fontSize: 12,
     fontWeight: "600",
-    color: "#6b7280",
+    color: AppColors.gray500,
     marginBottom: 24,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#e5e7eb",
+    borderBottomColor: AppColors.gray200,
     textTransform: "uppercase",
     letterSpacing: 1,
   },
@@ -283,7 +284,7 @@ const styles = StyleSheet.create({
     marginBottom: 32,
     paddingBottom: 32,
     borderBottomWidth: 1,
-    borderBottomColor: "#f3f4f6",
+    borderBottomColor: AppColors.gray100,
   },
   entryCard: {
     backgroundColor: "transparent",
@@ -297,7 +298,7 @@ const styles = StyleSheet.create({
   entryTitle: {
     fontSize: 20,
     fontWeight: "600",
-    color: "#1f2937",
+    color: AppColors.gray800,
     flex: 1,
     letterSpacing: -0.3,
   },
@@ -313,7 +314,7 @@ const styles = StyleSheet.create({
   },
   entryPreview: {
     fontSize: 16,
-    color: "#6b7280",
+    color: AppColors.gray500,
     lineHeight: 26,
     marginBottom: 16,
   },
@@ -326,7 +327,7 @@ const styles = StyleSheet.create({
   categoryText: {
     fontSize: 11,
     fontWeight: "600",
-    color: "white",
+    color: AppColors.white,
     textTransform: "uppercase",
     letterSpacing: 0.5,
   },

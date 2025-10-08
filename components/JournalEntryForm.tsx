@@ -1,4 +1,6 @@
+import { AppColors } from "@/constants/theme";
 import { MOOD_OPTIONS } from "@/lib/constants/moods";
+import { formatLongDate } from "@/lib/utils/date";
 import { useUser } from "@clerk/clerk-expo";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Image } from "expo-image";
@@ -192,13 +194,7 @@ export default function JournalEntryForm({
       >
         {/* Header with date and mood */}
         <View style={styles.header}>
-          <Text style={styles.date}>
-            {new Date().toLocaleDateString("en-US", {
-              weekday: "long",
-              month: "long",
-              day: "numeric",
-            })}
-          </Text>
+          <Text style={styles.date}>{formatLongDate(new Date())}</Text>
 
           {/* Mood Selector */}
           <View style={styles.moodBar}>
@@ -327,7 +323,7 @@ export default function JournalEntryForm({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#ffffff",
+    backgroundColor: AppColors.white,
   },
   scrollView: {
     flex: 1,
@@ -341,7 +337,7 @@ const styles = StyleSheet.create({
   },
   date: {
     fontSize: 13,
-    color: "#9ca3af",
+    color: AppColors.gray400,
     letterSpacing: 0.5,
     textTransform: "uppercase",
     marginBottom: 16,
@@ -354,7 +350,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#f9fafb",
+    backgroundColor: AppColors.gray50,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -366,14 +362,14 @@ const styles = StyleSheet.create({
   titleInput: {
     fontSize: 28,
     fontWeight: "700",
-    color: "#1f2937",
+    color: AppColors.gray800,
     marginBottom: 16,
     padding: 0,
   },
   contentInput: {
     fontSize: 17,
     lineHeight: 28,
-    color: "#374151",
+    color: AppColors.gray700,
     minHeight: 300,
     padding: 0,
   },
@@ -403,7 +399,7 @@ const styles = StyleSheet.create({
   imageCaption: {
     marginTop: 8,
     fontSize: 14,
-    color: "#6b7280",
+    color: AppColors.gray500,
     fontStyle: "italic",
   },
   toolbar: {
@@ -412,9 +408,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: 24,
     paddingVertical: 16,
-    backgroundColor: "#ffffff",
+    backgroundColor: AppColors.white,
     borderTopWidth: 1,
-    borderTopColor: "#f3f4f6",
+    borderTopColor: AppColors.gray100,
   },
   toolbarLeft: {
     flexDirection: "row",
@@ -426,7 +422,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#f9fafb",
+    backgroundColor: AppColors.gray50,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -436,12 +432,12 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 12,
     paddingVertical: 6,
-    backgroundColor: "#f9fafb",
+    backgroundColor: AppColors.gray50,
     borderRadius: 20,
   },
   selectedMoodText: {
     fontSize: 13,
-    color: "#6b7280",
+    color: AppColors.gray500,
     fontWeight: "500",
   },
   toolbarRight: {
@@ -456,7 +452,7 @@ const styles = StyleSheet.create({
   cancelButtonText: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#6b7280",
+    color: AppColors.gray500,
   },
   saveButton: {
     flexDirection: "row",
@@ -464,7 +460,7 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 20,
     paddingVertical: 10,
-    backgroundColor: "#904BFF",
+    backgroundColor: AppColors.primary,
     borderRadius: 20,
   },
   saveButtonDisabled: {
@@ -473,6 +469,6 @@ const styles = StyleSheet.create({
   saveButtonText: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#ffffff",
+    color: AppColors.white,
   },
 });

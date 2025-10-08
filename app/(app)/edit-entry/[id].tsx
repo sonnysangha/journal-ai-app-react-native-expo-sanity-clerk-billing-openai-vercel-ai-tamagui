@@ -1,6 +1,7 @@
 import JournalEntryForm from "@/components/JournalEntryForm";
-import { urlFor } from "@/lib/sanity/client";
+import { AppColors } from "@/constants/theme";
 import { getJournalEntryById, updateJournalEntry } from "@/lib/sanity/journal";
+import { extractImages, extractTextContent } from "@/lib/utils/entry";
 import type { JOURNAL_ENTRY_BY_ID_QUERYResult } from "@/sanity/sanity.types";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useEffect, useState } from "react";
@@ -93,7 +94,7 @@ export default function EditEntryScreen() {
   if (loading) {
     return (
       <View style={styles.centerContainer}>
-        <ActivityIndicator size="large" color="#904BFF" />
+        <ActivityIndicator size="large" color={AppColors.primary} />
       </View>
     );
   }
@@ -109,42 +110,7 @@ export default function EditEntryScreen() {
     );
   }
 
-  // Extract text content from portable text blocks
-  const extractTextContent = (content: any[] | null): string => {
-    if (!content) return "";
-    return content
-      .filter((block) => block._type === "block")
-      .map((block) =>
-        block.children
-          ?.filter((child: any) => child._type === "span")
-          .map((child: any) => child.text)
-          .join("")
-      )
-      .join("\n\n");
-  };
-
-  // Extract images from portable text blocks
-  const extractImages = (
-    content: any[]
-  ): { uri: string; caption?: string; alt?: string }[] => {
-    return content
-      .filter((block) => block._type === "image")
-      .map((imageBlock) => {
-        // Generate image URL using official Sanity URL builder
-        const imageUrl = imageBlock.asset
-          ? urlFor(imageBlock).width(800).auto("format").url()
-          : null;
-
-        return {
-          uri: imageUrl || "",
-          caption: imageBlock.caption || "",
-          alt: imageBlock.alt || "Journal entry image",
-        };
-      })
-      .filter((img) => img.uri); // Only include images with valid URIs
-  };
-
-  // Pre-fill form data
+  // Pre-fill form data using shared utilities
   const initialData = {
     title: entry.title ?? "",
     content: extractTextContent(entry.content),
@@ -171,7 +137,7 @@ export default function EditEntryScreen() {
       </KeyboardAvoidingView>
       {saving && (
         <View style={styles.savingOverlay}>
-          <ActivityIndicator size="large" color="#904BFF" />
+          <ActivityIndicator size="large" color={AppColors.primary} />
           <Text style={styles.savingText}>Saving...</Text>
         </View>
       )}

@@ -77,15 +77,15 @@ export const useStreaks = (): UseStreaksReturn => {
     loadStreakData();
   }, [loadStreakData]);
 
-  // Calculate derived values
-  const entriesForStreaks = entries
+  // Calculate derived values - reuse entries from state to avoid duplication
+  const entriesForActive = entries
     .filter((entry) => entry._id && entry.createdAt)
     .map((entry) => ({
       _id: entry._id,
       createdAt: entry.createdAt!,
     }));
 
-  const isActive = isStreakActive(entriesForStreaks);
+  const isActive = isStreakActive(entriesForActive);
   const statusMessage = getStreakStatusMessage(streakData);
   const { daysUntil: daysUntilNextMilestone, milestone: nextMilestone } =
     getDaysUntilNextMilestone(streakData.currentStreak);

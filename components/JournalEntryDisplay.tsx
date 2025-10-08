@@ -1,5 +1,7 @@
+import { AppColors } from "@/constants/theme";
 import { getMoodConfig } from "@/lib/constants/moods";
 import { urlFor } from "@/lib/sanity/client";
+import { formatLongDate } from "@/lib/utils/date";
 import type { JOURNAL_ENTRY_BY_ID_QUERYResult } from "@/sanity/sanity.types";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { PortableText } from "@portabletext/react-native";
@@ -15,15 +17,7 @@ export default function JournalEntryDisplay({
   entry,
 }: JournalEntryDisplayProps) {
   const moodConfig = getMoodConfig(entry.mood ?? "neutral");
-  const date = new Date(entry.createdAt ?? new Date()).toLocaleDateString(
-    "en-US",
-    {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }
-  );
+  const date = formatLongDate(entry.createdAt ?? new Date());
 
   // Custom components for Portable Text rendering
   const portableTextComponents = {
@@ -169,7 +163,7 @@ const styles = StyleSheet.create({
   },
   date: {
     fontSize: 12,
-    color: "#6b7280",
+    color: AppColors.gray500,
     fontWeight: "600",
     textTransform: "uppercase",
     letterSpacing: 0.5,
@@ -180,7 +174,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: "700",
-    color: "#1f2937",
+    color: AppColors.gray800,
     marginBottom: 16,
     letterSpacing: -0.5,
   },
@@ -193,7 +187,7 @@ const styles = StyleSheet.create({
   categoryText: {
     fontSize: 11,
     fontWeight: "600",
-    color: "white",
+    color: AppColors.white,
     textTransform: "uppercase",
     letterSpacing: 0.5,
   },
@@ -203,26 +197,26 @@ const styles = StyleSheet.create({
   paragraph: {
     fontSize: 17,
     lineHeight: 28,
-    color: "#1f2937",
+    color: AppColors.gray800,
     marginBottom: 16,
   },
   heading1: {
     fontSize: 24,
     fontWeight: "700",
-    color: "#1f2937",
+    color: AppColors.gray800,
     marginBottom: 16,
     marginTop: 24,
   },
   heading2: {
     fontSize: 20,
     fontWeight: "600",
-    color: "#1f2937",
+    color: AppColors.gray800,
     marginBottom: 12,
     marginTop: 20,
   },
   blockquote: {
     borderLeftWidth: 3,
-    borderLeftColor: "#904BFF",
+    borderLeftColor: AppColors.primary,
     paddingLeft: 16,
     marginVertical: 16,
     backgroundColor: "transparent",
@@ -230,7 +224,7 @@ const styles = StyleSheet.create({
   blockquoteText: {
     fontSize: 17,
     fontStyle: "italic",
-    color: "#6b7280",
+    color: AppColors.gray500,
     lineHeight: 28,
   },
   bold: {
@@ -240,7 +234,7 @@ const styles = StyleSheet.create({
     fontStyle: "italic",
   },
   link: {
-    color: "#904BFF",
+    color: AppColors.primary,
     textDecorationLine: "underline",
   },
   bulletList: {
@@ -255,7 +249,7 @@ const styles = StyleSheet.create({
   },
   bullet: {
     fontSize: 17,
-    color: "#6b7280",
+    color: AppColors.gray500,
     marginRight: 12,
     minWidth: 24,
   },
@@ -272,7 +266,7 @@ const styles = StyleSheet.create({
   },
   imageCaption: {
     fontSize: 14,
-    color: "#6b7280",
+    color: AppColors.gray500,
     fontStyle: "italic",
     textAlign: "center",
     marginTop: 12,

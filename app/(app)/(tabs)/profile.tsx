@@ -1,6 +1,8 @@
 import { SignOutButton } from "@/components/SignOutButton";
 import { IconSymbol } from "@/components/ui/icon-symbol";
+import { AppColors } from "@/constants/theme";
 import { useStreaks } from "@/hooks/use-streaks";
+import { getUserDisplayName, getUserInitials } from "@/lib/utils/user";
 import { Protect, useUser } from "@clerk/clerk-expo";
 import { Image, Linking, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -32,18 +34,8 @@ export default function Profile() {
     );
   }
 
-  const getUserInitials = () => {
-    const firstName = user?.firstName || "";
-    const lastName = user?.lastName || "";
-    return `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase() || "U";
-  };
-
-  const getFullName = () => {
-    const firstName = user?.firstName || "";
-    const lastName = user?.lastName || "";
-    const fullName = `${firstName} ${lastName}`.trim();
-    return fullName || user?.username || "User";
-  };
+  const initials = getUserInitials(user);
+  const displayName = getUserDisplayName(user);
 
   return (
     <View style={styles.container}>
@@ -83,7 +75,7 @@ export default function Profile() {
                   />
                 ) : (
                   <Text fontSize={42} fontWeight="700" color="$color11">
-                    {getUserInitials()}
+                    {initials}
                   </Text>
                 )}
               </View>
@@ -95,7 +87,7 @@ export default function Profile() {
                   fontWeight="700"
                   style={{ textAlign: "center" }}
                 >
-                  {getFullName()}
+                  {displayName}
                 </H1>
                 {user?.primaryEmailAddress?.emailAddress && (
                   <Text fontSize={14} color="$color10">
@@ -138,7 +130,11 @@ export default function Profile() {
             >
               <YStack gap="$3" style={{ alignItems: "center" }}>
                 <View style={styles.streakIconContainer}>
-                  <IconSymbol size={24} name="flame.fill" color="#f59e0b" />
+                  <IconSymbol
+                    size={24}
+                    name="flame.fill"
+                    color={AppColors.flameOrange}
+                  />
                 </View>
                 <Text fontSize={36} fontWeight="800" color="$color12">
                   {currentStreak}
@@ -161,7 +157,11 @@ export default function Profile() {
             >
               <YStack gap="$3" style={{ alignItems: "center" }}>
                 <View style={styles.bestStreakIconContainer}>
-                  <IconSymbol size={24} name="trophy.fill" color="#904BFF" />
+                  <IconSymbol
+                    size={24}
+                    name="trophy.fill"
+                    color={AppColors.primary}
+                  />
                 </View>
                 <Text fontSize={36} fontWeight="800" color="$color12">
                   {longestStreak}
