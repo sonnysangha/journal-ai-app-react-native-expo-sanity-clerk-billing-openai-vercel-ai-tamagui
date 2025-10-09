@@ -130,22 +130,20 @@ export const createJournalEntry = async (entry: JournalEntryInput) => {
     ];
 
     // Step 4: Create the journal entry document with category
-    const journalEntry: any = {
-      _type: "journalEntry",
+    const journalEntry = {
+      _type: "journalEntry" as const,
       title: entry.title,
       content: contentBlocks,
       mood: entry.mood,
       userId: entry.userId,
       createdAt: new Date().toISOString(),
+      ...(categoryId && {
+        aiGeneratedCategory: {
+          _type: "reference" as const,
+          _ref: categoryId,
+        },
+      }),
     };
-
-    // Add category reference if categorization succeeded
-    if (categoryId) {
-      journalEntry.aiGeneratedCategory = {
-        _type: "reference",
-        _ref: categoryId,
-      };
-    }
 
     // Step 5: Save to Sanity
     const result = await sanityClient.create(journalEntry);
@@ -214,35 +212,33 @@ export const updateJournalEntry = async (
     }
 
     // Step 2: Prepare update data
-    const updateData: any = { ...updates };
-
-    // If content is being updated, convert it to blocks
-    if (updates.content) {
-      updateData.content = [
-        {
-          _type: "block",
-          _key: "updated-content-block",
-          style: "normal",
-          children: [
-            {
-              _type: "span",
-              _key: "updated-content-span",
-              text: updates.content,
-              marks: [],
-            },
-          ],
-          markDefs: [],
+    const updateData = {
+      ...updates,
+      ...(updates.content && {
+        content: [
+          {
+            _type: "block" as const,
+            _key: "updated-content-block",
+            style: "normal" as const,
+            children: [
+              {
+                _type: "span" as const,
+                _key: "updated-content-span",
+                text: updates.content,
+                marks: [],
+              },
+            ],
+            markDefs: [],
+          },
+        ],
+      }),
+      ...(categoryId && {
+        aiGeneratedCategory: {
+          _type: "reference" as const,
+          _ref: categoryId,
         },
-      ];
-    }
-
-    // Add updated category reference if re-categorization succeeded
-    if (categoryId) {
-      updateData.aiGeneratedCategory = {
-        _type: "reference",
-        _ref: categoryId,
-      };
-    }
+      }),
+    };
 
     // Step 3: Update the entry
     const result = await sanityClient.patch(entryId).set(updateData).commit();

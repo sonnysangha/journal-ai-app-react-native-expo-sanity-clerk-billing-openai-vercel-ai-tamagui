@@ -4,7 +4,14 @@ import { getRandomDailyPrompts } from "@/lib/sanity/dailyPrompts";
 import type { ACTIVE_DAILY_PROMPTS_QUERYResult } from "@/sanity/sanity.types";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
-import { Dimensions, Pressable, ScrollView, StyleSheet } from "react-native";
+import {
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  Dimensions,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+} from "react-native";
 import { Card, Spinner, Text, View, XStack, YStack } from "tamagui";
 
 type DailyPrompt = ACTIVE_DAILY_PROMPTS_QUERYResult[0];
@@ -36,7 +43,7 @@ export default function DailyPromptCards() {
     }
   };
 
-  const handleScroll = (event: any) => {
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollPosition = event.nativeEvent.contentOffset.x;
     const index = Math.round(scrollPosition / (CARD_WIDTH + CARD_SPACING));
     setActiveIndex(index);

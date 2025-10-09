@@ -6,7 +6,7 @@ import type { USER_JOURNAL_ENTRIES_QUERYResult } from "@/sanity/sanity.types";
 import { useUser } from "@clerk/clerk-expo";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { router } from "expo-router";
-import React, { useEffect, useState } from "react";
+import React, { type ComponentProps, useEffect, useState } from "react";
 import {
   ActivityIndicator,
   RefreshControl,
@@ -176,7 +176,11 @@ export default function EntriesScreen() {
                         <View style={styles.entryActions}>
                           <MaterialIcons
                             size={20}
-                            name={moodConfig.icon as any}
+                            name={
+                              moodConfig.icon as ComponentProps<
+                                typeof MaterialIcons
+                              >["name"]
+                            }
                             color={moodConfig.color}
                           />
                           <Text

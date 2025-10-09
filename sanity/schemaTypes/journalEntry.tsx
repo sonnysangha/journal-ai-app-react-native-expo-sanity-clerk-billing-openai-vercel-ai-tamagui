@@ -98,7 +98,12 @@ export const journalEntry = defineType({
       createdAt,
     }: {
       title?: string
-      content?: any[]
+      content?: Array<{
+        _type: string
+        children?: Array<{
+          text?: string
+        }>
+      }>
       mood: string
       createdAt: string
     }) {

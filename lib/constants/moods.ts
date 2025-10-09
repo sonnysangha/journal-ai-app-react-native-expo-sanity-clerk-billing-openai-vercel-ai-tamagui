@@ -31,6 +31,7 @@ export const MOOD_OPTIONS = [
   },
 ] as const;
 
+// Create a lookup map for quick mood config access by value
 export const MOOD_CONFIG = MOOD_OPTIONS.reduce((acc, mood) => {
   acc[mood.value] = mood;
   return acc;

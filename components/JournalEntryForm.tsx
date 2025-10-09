@@ -5,7 +5,7 @@ import { useUser } from "@clerk/clerk-expo";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
-import React, { useState } from "react";
+import React, { type ComponentProps, useState } from "react";
 import {
   Alert,
   Platform,
@@ -209,7 +209,9 @@ export default function JournalEntryForm({
               >
                 <MaterialIcons
                   size={20}
-                  name={option.icon as any}
+                  name={
+                    option.icon as ComponentProps<typeof MaterialIcons>["name"]
+                  }
                   color={mood === option.value ? option.color : "#9ca3af"}
                 />
               </TouchableOpacity>
@@ -281,7 +283,11 @@ export default function JournalEntryForm({
             <View style={styles.selectedMoodIndicator}>
               <MaterialIcons
                 size={18}
-                name={selectedMood.icon as any}
+                name={
+                  selectedMood.icon as ComponentProps<
+                    typeof MaterialIcons
+                  >["name"]
+                }
                 color={selectedMood.color}
               />
               <Text style={styles.selectedMoodText}>{selectedMood.label}</Text>

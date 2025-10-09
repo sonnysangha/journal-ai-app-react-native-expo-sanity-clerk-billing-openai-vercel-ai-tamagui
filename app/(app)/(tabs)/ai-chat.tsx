@@ -342,7 +342,11 @@ export default function AIChatScreen() {
                   onSubmitEditing={handleSend}
                   onKeyPress={(e) => {
                     // CMD+Enter (Mac) or Ctrl+Enter (Windows/Linux) to send
-                    const nativeEvent = e.nativeEvent as any;
+                    const nativeEvent = e.nativeEvent as {
+                      key?: string;
+                      metaKey?: boolean;
+                      ctrlKey?: boolean;
+                    };
                     if (
                       nativeEvent.key === "Enter" &&
                       (nativeEvent.metaKey || nativeEvent.ctrlKey)

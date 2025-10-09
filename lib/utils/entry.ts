@@ -1,3 +1,4 @@
+import type { JournalEntry } from "@/sanity/sanity.types";
 import { urlFor } from "../sanity/client";
 
 /**
@@ -10,21 +11,27 @@ export interface JournalImage {
   alt?: string;
 }
 
+// Type for portable text content (union of blocks and images)
+type PortableTextContent = NonNullable<JournalEntry["content"]>;
+
 /**
  * Extract plain text content from portable text blocks
  * Used for editing entries where we need to convert back to plain text
  */
-export const extractTextContent = (content: any[] | null): string => {
+export const extractTextContent = (
+  content: PortableTextContent | null
+): string => {
   if (!content) return "";
 
   return content
     .filter((block) => block._type === "block")
-    .map((block) =>
-      block.children
-        ?.filter((child: any) => child._type === "span")
-        .map((child: any) => child.text)
-        .join("")
-    )
+    .map((block) => {
+      if (block._type !== "block") return "";
+      return block.children
+        ?.filter((child) => child._type === "span")
+        .map((child) => child.text || "")
+        .join("");
+    })
     .join("\n\n");
 };
 
@@ -32,22 +39,29 @@ export const extractTextContent = (content: any[] | null): string => {
  * Extract images from portable text content
  * Converts Sanity image references to URIs for display/editing
  */
-export const extractImages = (content: any[] | null): JournalImage[] => {
+export const extractImages = (
+  content: PortableTextContent | null
+): JournalImage[] => {
   if (!content) return [];
 
-  return content
-    .filter((block) => block._type === "image")
-    .map((imageBlock) => {
+  const images: JournalImage[] = [];
+
+  for (const block of content) {
+    if (block._type === "image") {
       // Generate image URL using official Sanity URL builder
-      const imageUrl = imageBlock.asset
-        ? urlFor(imageBlock).width(800).auto("format").url()
+      const imageUrl = block.asset
+        ? urlFor(block).width(800).auto("format").url()
         : null;
 
-      return {
-        uri: imageUrl || "",
-        caption: imageBlock.caption || "",
-        alt: imageBlock.alt || "Journal entry image",
-      };
-    })
-    .filter((img) => img.uri); // Only include images with valid URIs
+      if (imageUrl) {
+        images.push({
+          uri: imageUrl,
+          caption: block.caption,
+          alt: block.alt || "Journal entry image",
+        });
+      }
+    }
+  }
+
+  return images;
 };

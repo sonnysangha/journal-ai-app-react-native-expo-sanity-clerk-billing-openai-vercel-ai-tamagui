@@ -6,7 +6,7 @@ import type { JOURNAL_ENTRY_BY_ID_QUERYResult } from "@/sanity/sanity.types";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { PortableText } from "@portabletext/react-native";
 import { Image } from "expo-image";
-import React from "react";
+import React, { type ComponentProps } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 interface JournalEntryDisplayProps {
@@ -22,7 +22,7 @@ export default function JournalEntryDisplay({
   // Custom components for Portable Text rendering
   const portableTextComponents = {
     types: {
-      image: ({ value }: { value: any }) => {
+      image: ({ value }: { value?: { asset?: unknown; caption?: string } }) => {
         if (!value?.asset) return null;
 
         // Use official Sanity image URL builder with optimizations
@@ -49,16 +49,16 @@ export default function JournalEntryDisplay({
     },
     block: {
       // Custom block styles
-      normal: ({ children }: { children: React.ReactNode }) => (
+      normal: ({ children }: { children?: React.ReactNode }) => (
         <Text style={styles.paragraph}>{children}</Text>
       ),
-      h1: ({ children }: { children: React.ReactNode }) => (
+      h1: ({ children }: { children?: React.ReactNode }) => (
         <Text style={styles.heading1}>{children}</Text>
       ),
-      h2: ({ children }: { children: React.ReactNode }) => (
+      h2: ({ children }: { children?: React.ReactNode }) => (
         <Text style={styles.heading2}>{children}</Text>
       ),
-      blockquote: ({ children }: { children: React.ReactNode }) => (
+      blockquote: ({ children }: { children?: React.ReactNode }) => (
         <View style={styles.blockquote}>
           <Text style={styles.blockquoteText}>{children}</Text>
         </View>
@@ -66,26 +66,26 @@ export default function JournalEntryDisplay({
     },
     marks: {
       // Custom text formatting
-      strong: ({ children }: { children: React.ReactNode }) => (
+      strong: ({ children }: { children?: React.ReactNode }) => (
         <Text style={styles.bold}>{children}</Text>
       ),
-      em: ({ children }: { children: React.ReactNode }) => (
+      em: ({ children }: { children?: React.ReactNode }) => (
         <Text style={styles.italic}>{children}</Text>
       ),
-      link: ({ children }: { children: React.ReactNode }) => (
+      link: ({ children }: { children?: React.ReactNode }) => (
         <Text style={styles.link}>{children}</Text>
       ),
     },
     list: {
-      bullet: ({ children }: { children: React.ReactNode }) => (
+      bullet: ({ children }: { children?: React.ReactNode }) => (
         <View style={styles.bulletList}>{children}</View>
       ),
-      number: ({ children }: { children: React.ReactNode }) => (
+      number: ({ children }: { children?: React.ReactNode }) => (
         <View style={styles.numberedList}>{children}</View>
       ),
     },
     listItem: {
-      bullet: ({ children }: { children: React.ReactNode }) => (
+      bullet: ({ children }: { children?: React.ReactNode }) => (
         <View style={styles.listItem}>
           <Text style={styles.bullet}>•</Text>
           <View style={styles.listItemContent}>{children}</View>
@@ -95,11 +95,11 @@ export default function JournalEntryDisplay({
         children,
         index,
       }: {
-        children: React.ReactNode;
-        index: number;
+        children?: React.ReactNode;
+        index?: number;
       }) => (
         <View style={styles.listItem}>
-          <Text style={styles.bullet}>{index + 1}.</Text>
+          <Text style={styles.bullet}>{(index ?? 0) + 1}.</Text>
           <View style={styles.listItemContent}>{children}</View>
         </View>
       ),
@@ -115,7 +115,9 @@ export default function JournalEntryDisplay({
           <View style={styles.moodContainer}>
             <MaterialIcons
               size={28}
-              name={moodConfig.icon as any}
+              name={
+                moodConfig.icon as ComponentProps<typeof MaterialIcons>["name"]
+              }
               color={moodConfig.color}
             />
           </View>
@@ -141,7 +143,7 @@ export default function JournalEntryDisplay({
       <View style={styles.contentContainer}>
         <PortableText
           value={entry.content ?? []}
-          components={portableTextComponents as any}
+          components={portableTextComponents}
         />
       </View>
     </View>
